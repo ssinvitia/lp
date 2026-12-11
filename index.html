@@ -5250,7 +5250,70 @@
                 <label class="block text-[11px] font-semibold text-stone-600 mb-1">Teks Tombol Section (Opsional)</label>
                 <input type="text" value="${escapeHtml(sec.buttonText || '')}" oninput="updateSelectedSectionField('buttonText', this.value)" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs bg-white" />
               </div>
-              ${
+            </div>
+
+            ${
+              sec.type === 'cover'
+                ? `
+              <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200/80 space-y-3">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-amber-900">Foto Sampul (Auto-Compress)</p>
+                <div class="flex items-center gap-3">
+                  <img src="${escapeHtml(inv.coverPhoto || sec.coverPhoto || inv.bride.photo)}" alt="Foto Sampul" class="w-14 h-18 rounded-xl object-cover border border-stone-200 shrink-0" />
+                  <div class="flex-1 min-w-0 space-y-1.5">
+                    <input type="file" accept="image/*" onchange="handleCompressedImageUpload(this, 'coverPhoto')" class="w-full text-[11px]" />
+                    <div class="flex items-center gap-2">
+                      <button type="button" onclick="getActiveInvitation().coverPhoto=getActiveInvitation().bride.photo; getSelectedSectionSafe().coverPhoto=getActiveInvitation().bride.photo; renderApp();" class="px-2.5 py-1 rounded-lg bg-white border border-stone-200 text-[10px] font-semibold cursor-pointer">Pakai Foto Wanita</button>
+                      <button type="button" onclick="getActiveInvitation().coverPhoto=getActiveInvitation().groom.photo; getSelectedSectionSafe().coverPhoto=getActiveInvitation().groom.photo; renderApp();" class="px-2.5 py-1 rounded-lg bg-white border border-stone-200 text-[10px] font-semibold cursor-pointer">Pakai Foto Pria</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `
+                : ''
+            }
+
+            ${
+              sec.type === 'couple'
+                ? `
+              <div class="p-3.5 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-3">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-stone-700">Urutan Mempelai &amp; Upload Foto (Auto-Compress)</p>
+                <div>
+                  <label class="block text-[11px] font-semibold text-stone-600 mb-1">Urutan Tampil Mempelai</label>
+                  <select onchange="getActiveInvitation().coupleOrder=this.value; renderApp();" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs font-semibold bg-white">
+                    <option value="bride-first" ${inv.coupleOrder !== 'groom-first' ? 'selected' : ''}>Mempelai Wanita Dulu (${escapeHtml(inv.bride.shortName)})</option>
+                    <option value="groom-first" ${inv.coupleOrder === 'groom-first' ? 'selected' : ''}>Mempelai Pria Dulu (${escapeHtml(inv.groom.shortName)})</option>
+                  </select>
+                </div>
+
+                <div class="p-3 rounded-2xl bg-white border border-stone-200 space-y-2">
+                  <div class="flex items-center gap-2.5">
+                    <img src="${escapeHtml(inv.bride.photo)}" alt="Mempelai Wanita" class="w-11 h-14 rounded-xl object-cover border border-stone-200 shrink-0" />
+                    <div class="flex-1 min-w-0">
+                      <p class="text-[11px] font-bold text-stone-800">Foto Mempelai Wanita</p>
+                      <input type="file" accept="image/*" onchange="handleCompressedImageUpload(this, 'bridePhoto')" class="w-full text-[10px] mt-1" />
+                    </div>
+                  </div>
+                  <input type="text" value="${escapeHtml(inv.bride.shortName)}" oninput="getActiveInvitation().bride.shortName=this.value; refreshLivePreviewOnly();" placeholder="Nama Panggilan Wanita" class="w-full px-3 py-1.5 rounded-xl border border-stone-200 text-xs bg-stone-50" />
+                  <input type="text" value="${escapeHtml(inv.bride.fullName)}" oninput="getActiveInvitation().bride.fullName=this.value; refreshLivePreviewOnly();" placeholder="Nama Lengkap Wanita" class="w-full px-3 py-1.5 rounded-xl border border-stone-200 text-xs bg-stone-50" />
+                </div>
+
+                <div class="p-3 rounded-2xl bg-white border border-stone-200 space-y-2">
+                  <div class="flex items-center gap-2.5">
+                    <img src="${escapeHtml(inv.groom.photo)}" alt="Mempelai Pria" class="w-11 h-14 rounded-xl object-cover border border-stone-200 shrink-0" />
+                    <div class="flex-1 min-w-0">
+                      <p class="text-[11px] font-bold text-stone-800">Foto Mempelai Pria</p>
+                      <input type="file" accept="image/*" onchange="handleCompressedImageUpload(this, 'groomPhoto')" class="w-full text-[10px] mt-1" />
+                    </div>
+                  </div>
+                  <input type="text" value="${escapeHtml(inv.groom.shortName)}" oninput="getActiveInvitation().groom.shortName=this.value; refreshLivePreviewOnly();" placeholder="Nama Panggilan Pria" class="w-full px-3 py-1.5 rounded-xl border border-stone-200 text-xs bg-stone-50" />
+                  <input type="text" value="${escapeHtml(inv.groom.fullName)}" oninput="getActiveInvitation().groom.fullName=this.value; refreshLivePreviewOnly();" placeholder="Nama Lengkap Pria" class="w-full px-3 py-1.5 rounded-xl border border-stone-200 text-xs bg-stone-50" />
+                </div>
+              </div>
+            `
+                : ''
+            }
+
+            ${
               sec.type === 'gift'
                 ? `
               <div class="p-3.5 rounded-2xl bg-stone-50 space-y-3">
