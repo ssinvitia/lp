@@ -3511,6 +3511,7 @@
             const isEditorial = theme.layoutScheme === 'asymmetric-editorial' || theme.layoutScheme === 'cinema-widescreen';
             const isZen = theme.layoutScheme === 'zen-asymmetric';
             const coverPhotoSrc = inv.coverPhoto || sec.coverPhoto || inv.bride.photo;
+            const coverCoupleFont = sec.coverNameFont || fHeading;
 
             innerContent = `
               <div class="${coverMinH} w-full flex flex-col ${isEditorial ? 'justify-end text-left items-start' : 'justify-center text-center items-center'} px-6 py-10 sm:py-14 max-w-xl mx-auto">
@@ -3526,11 +3527,11 @@
                   <img src="${escapeHtml(coverPhotoSrc)}" alt="${escapeHtml(sec.title)}" class="w-full h-full object-cover" />
                 </div>
 
-                <h1 ${itemAnim(2, false, 'text-3xl sm:text-5xl font-bold leading-tight mb-2.5')} style="font-family:${fHeading}; color:${tColor}; transition-duration:${animDuration}ms;">
+                <h1 ${itemAnim(2, false, 'text-3xl sm:text-5xl font-bold leading-tight mb-2.5')} style="font-family:${coverCoupleFont}; ${headingSizeStyle} color:${tColor}; transition-duration:${animDuration}ms;">
                   ${escapeHtml(sec.title)}
                 </h1>
 
-                <p ${itemAnim(3, false, 'text-xs sm:text-sm opacity-80 mb-5')} style="font-family:${fBody}; transition-duration:${animDuration}ms;">
+                <p ${itemAnim(3, false, 'text-xs sm:text-sm opacity-80 mb-5')} style="font-family:${fBody}; ${bodySizeStyle} transition-duration:${animDuration}ms;">
                   ${escapeHtml(sec.body)}
                 </p>
 
@@ -5250,6 +5251,19 @@
                 <label class="block text-[11px] font-semibold text-stone-600 mb-1">Teks Tombol Section (Opsional)</label>
                 <input type="text" value="${escapeHtml(sec.buttonText || '')}" oninput="updateSelectedSectionField('buttonText', this.value)" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs bg-white" />
               </div>
+              ${
+                sec.type === 'cover'
+                  ? `
+                <div class="pt-2 border-t border-stone-200/80">
+                  <label class="block text-[11px] font-bold text-amber-900 mb-1">Jenis Font Nama Mempelai di Sampul</label>
+                  <select onchange="updateSelectedSectionField('coverNameFont', this.value, true)" class="w-full px-3 py-2 rounded-xl border border-amber-300 text-xs font-semibold bg-white">
+                    <option value="">Ikuti Font Judul Section / Tema</option>
+                    ${FontCatalog.map((f) => `<option value="${escapeHtml(f.value)}" ${(sec.coverNameFont || '') === f.value ? 'selected' : ''}>${escapeHtml(f.label)}</option>`).join('')}
+                  </select>
+                </div>
+              `
+                  : ''
+              }
             </div>
 
             ${
@@ -5295,6 +5309,7 @@
                   </div>
                   <input type="text" value="${escapeHtml(inv.bride.shortName)}" oninput="getActiveInvitation().bride.shortName=this.value; refreshLivePreviewOnly();" placeholder="Nama Panggilan Wanita" class="w-full px-3 py-1.5 rounded-xl border border-stone-200 text-xs bg-stone-50" />
                   <input type="text" value="${escapeHtml(inv.bride.fullName)}" oninput="getActiveInvitation().bride.fullName=this.value; refreshLivePreviewOnly();" placeholder="Nama Lengkap Wanita" class="w-full px-3 py-1.5 rounded-xl border border-stone-200 text-xs bg-stone-50" />
+                  <input type="text" value="${escapeHtml(inv.bride.parents || '')}" oninput="getActiveInvitation().bride.parents=this.value; refreshLivePreviewOnly();" placeholder="Nama Orangtua Mempelai Wanita" class="w-full px-3 py-1.5 rounded-xl border border-stone-200 text-xs bg-stone-50" />
                 </div>
 
                 <div class="p-3 rounded-2xl bg-white border border-stone-200 space-y-2">
@@ -5307,6 +5322,154 @@
                   </div>
                   <input type="text" value="${escapeHtml(inv.groom.shortName)}" oninput="getActiveInvitation().groom.shortName=this.value; refreshLivePreviewOnly();" placeholder="Nama Panggilan Pria" class="w-full px-3 py-1.5 rounded-xl border border-stone-200 text-xs bg-stone-50" />
                   <input type="text" value="${escapeHtml(inv.groom.fullName)}" oninput="getActiveInvitation().groom.fullName=this.value; refreshLivePreviewOnly();" placeholder="Nama Lengkap Pria" class="w-full px-3 py-1.5 rounded-xl border border-stone-200 text-xs bg-stone-50" />
+                  <input type="text" value="${escapeHtml(inv.groom.parents || '')}" oninput="getActiveInvitation().groom.parents=this.value; refreshLivePreviewOnly();" placeholder="Nama Orangtua Mempelai Pria" class="w-full px-3 py-1.5 rounded-xl border border-stone-200 text-xs bg-stone-50" />
+                </div>
+              </div>
+            `
+                : ''
+            }
+
+            ${
+              sec.type === 'countdown'
+                ? `
+              <div class="p-3.5 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-3">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-stone-700">Tanggal &amp; Jam Target Hitung Mundur</p>
+                <div>
+                  <label class="block text-[11px] font-semibold text-stone-600 mb-1">Tanggal &amp; Jam Acara (Waktu Lokal)</label>
+                  <input
+                    type="datetime-local"
+                    value="${escapeHtml((inv.weddingDateISO || '2026-12-20T09:00:00').slice(0, 16))}"
+                    onchange="const cur=getActiveInvitation(); cur.weddingDateISO=this.value ? this.value + ':00' : cur.weddingDateISO; CountdownTicker.start(cur.weddingDateISO); showToast('Tanggal & jam hitung mundur diperbarui!', 'success');"
+                    class="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs font-semibold bg-white"
+                  />
+                </div>
+              </div>
+            `
+                : ''
+            }
+
+            ${
+              sec.type === 'events'
+                ? `
+              <div class="p-3.5 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-3">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-stone-700">Detail Acara, Tanggal, Waktu &amp; Alamat</p>
+
+                <div class="p-3 rounded-2xl bg-white border border-stone-200 space-y-2">
+                  <p class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800">Acara 01</p>
+                  <input type="text" value="${escapeHtml(inv.events.akadTitle || '')}" oninput="getActiveInvitation().events.akadTitle=this.value; refreshLivePreviewOnly();" placeholder="Nama Acara (misal: Akad Nikah)" class="w-full px-3 py-1.5 rounded-xl border border-stone-200 text-xs font-semibold bg-stone-50" />
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <input type="text" value="${escapeHtml(inv.events.akadDate || '')}" oninput="getActiveInvitation().events.akadDate=this.value; refreshLivePreviewOnly();" placeholder="Tanggal Acara" class="w-full px-3 py-1.5 rounded-xl border border-stone-200 text-xs bg-stone-50" />
+                    <input type="text" value="${escapeHtml(inv.events.akadTime || '')}" oninput="getActiveInvitation().events.akadTime=this.value; refreshLivePreviewOnly();" placeholder="Jam / Waktu (misal: 08.00 – 10.00 WIB)" class="w-full px-3 py-1.5 rounded-xl border border-stone-200 text-xs bg-stone-50" />
+                  </div>
+                  <input type="text" value="${escapeHtml(inv.events.akadVenue || '')}" oninput="getActiveInvitation().events.akadVenue=this.value; refreshLivePreviewOnly();" placeholder="Alamat / Tempat Acara 01" class="w-full px-3 py-1.5 rounded-xl border border-stone-200 text-xs bg-stone-50" />
+                </div>
+
+                <div class="p-3 rounded-2xl bg-white border border-stone-200 space-y-2">
+                  <p class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800">Acara 02</p>
+                  <input type="text" value="${escapeHtml(inv.events.resepsiTitle || '')}" oninput="getActiveInvitation().events.resepsiTitle=this.value; refreshLivePreviewOnly();" placeholder="Nama Acara (misal: Resepsi Pernikahan)" class="w-full px-3 py-1.5 rounded-xl border border-stone-200 text-xs font-semibold bg-stone-50" />
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <input type="text" value="${escapeHtml(inv.events.resepsiDate || '')}" oninput="getActiveInvitation().events.resepsiDate=this.value; refreshLivePreviewOnly();" placeholder="Tanggal Acara" class="w-full px-3 py-1.5 rounded-xl border border-stone-200 text-xs bg-stone-50" />
+                    <input type="text" value="${escapeHtml(inv.events.resepsiTime || '')}" oninput="getActiveInvitation().events.resepsiTime=this.value; refreshLivePreviewOnly();" placeholder="Jam / Waktu (misal: 11.00 – 15.00 WIB)" class="w-full px-3 py-1.5 rounded-xl border border-stone-200 text-xs bg-stone-50" />
+                  </div>
+                  <input type="text" value="${escapeHtml(inv.events.resepsiVenue || '')}" oninput="getActiveInvitation().events.resepsiVenue=this.value; refreshLivePreviewOnly();" placeholder="Alamat / Tempat Acara 02" class="w-full px-3 py-1.5 rounded-xl border border-stone-200 text-xs bg-stone-50" />
+                </div>
+              </div>
+            `
+                : ''
+            }
+
+            ${
+              sec.type === 'location'
+                ? `
+              <div class="p-3.5 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-3">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-stone-700">Alamat &amp; Link Google Maps</p>
+                <div>
+                  <label class="block text-[11px] font-semibold text-stone-600 mb-1">Nama Venue / Gedung</label>
+                  <input type="text" value="${escapeHtml(inv.events.resepsiVenue || '')}" oninput="getActiveInvitation().events.resepsiVenue=this.value; refreshLivePreviewOnly();" placeholder="Nama Gedung / Lokasi" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs bg-white" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-stone-600 mb-1">Alamat Lengkap</label>
+                  <input type="text" value="${escapeHtml(inv.events.mapsEmbedLabel || '')}" oninput="getActiveInvitation().events.mapsEmbedLabel=this.value; refreshLivePreviewOnly();" placeholder="Jl. ..., Kota" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs bg-white" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-stone-600 mb-1">Link Google Maps (URL)</label>
+                  <input type="url" value="${escapeHtml(inv.events.mapsUrl || '')}" oninput="getActiveInvitation().events.mapsUrl=this.value; refreshLivePreviewOnly();" placeholder="https://maps.google.com/?q=..." class="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs font-mono bg-white" />
+                </div>
+              </div>
+            `
+                : ''
+            }
+
+            ${
+              sec.type === 'story'
+                ? `
+              <div class="p-3.5 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-3">
+                <div class="flex items-center justify-between">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-stone-700">Linimasa Kisah Cinta (${(inv.story || []).length})</p>
+                  <button
+                    type="button"
+                    onclick="getActiveInvitation().story.push({ year: '2026', title: 'Momen Baru', desc: 'Ceritakan momen perjalanan cinta Anda.' }); renderApp();"
+                    class="px-3 py-1 rounded-full bg-stone-900 text-white text-[10px] font-bold cursor-pointer"
+                  >+ Tambah Kisah</button>
+                </div>
+                <div class="space-y-2.5">
+                  ${(inv.story || [])
+                    .map(
+                      (stItem, stIdx) => `
+                    <div class="p-3 rounded-2xl bg-white border border-stone-200 space-y-2">
+                      <div class="flex items-center justify-between gap-2">
+                        <input type="text" value="${escapeHtml(stItem.year || '')}" oninput="getActiveInvitation().story[${stIdx}].year=this.value; refreshLivePreviewOnly();" placeholder="Tahun / Waktu" class="w-24 px-2.5 py-1.5 rounded-xl border border-stone-200 text-xs font-bold bg-stone-50" />
+                        <input type="text" value="${escapeHtml(stItem.title || '')}" oninput="getActiveInvitation().story[${stIdx}].title=this.value; refreshLivePreviewOnly();" placeholder="Judul Momen" class="flex-1 px-3 py-1.5 rounded-xl border border-stone-200 text-xs font-semibold bg-stone-50" />
+                        <button
+                          type="button"
+                          onclick="const cur=getActiveInvitation(); if(cur.story.length>1){cur.story.splice(${stIdx},1); renderApp();}else{showToast('Minimal harus ada 1 kisah cinta.','error');}"
+                          class="text-[10px] font-bold text-rose-600 cursor-pointer shrink-0"
+                        >Hapus</button>
+                      </div>
+                      <textarea rows="2" oninput="getActiveInvitation().story[${stIdx}].desc=this.value; refreshLivePreviewOnly();" placeholder="Deskripsi kisah cinta..." class="w-full px-3 py-1.5 rounded-xl border border-stone-200 text-xs bg-stone-50">${escapeHtml(stItem.desc || '')}</textarea>
+                    </div>
+                  `
+                    )
+                    .join('')}
+                </div>
+              </div>
+            `
+                : ''
+            }
+
+            ${
+              sec.type === 'dresscode'
+                ? `
+              <div class="p-3.5 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-3">
+                <div class="flex items-center justify-between">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-stone-700">Palet Warna Dress Code (${((inv.dressCode && inv.dressCode.colors) || []).length})</p>
+                  <button
+                    type="button"
+                    onclick="const cur=getActiveInvitation(); cur.dressCode=cur.dressCode||{note:'',colors:[]}; cur.dressCode.colors.push({ name: 'Warna Baru', hex: '#c59b3c' }); renderApp();"
+                    class="px-3 py-1 rounded-full bg-stone-900 text-white text-[10px] font-bold cursor-pointer"
+                  >+ Tambah Warna</button>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-stone-600 mb-1">Catatan Arahan Busana</label>
+                  <textarea rows="2" oninput="const cur=getActiveInvitation(); cur.dressCode=cur.dressCode||{note:'',colors:[]}; cur.dressCode.note=this.value;" placeholder="Catatan tambahan dress code..." class="w-full px-3 py-1.5 rounded-xl border border-stone-200 text-xs bg-white">${escapeHtml((inv.dressCode && inv.dressCode.note) || '')}</textarea>
+                </div>
+                <div class="space-y-2">
+                  ${((inv.dressCode && inv.dressCode.colors) || [])
+                    .map(
+                      (dcItem, dcIdx) => `
+                    <div class="p-2.5 rounded-2xl bg-white border border-stone-200 flex items-center gap-2.5">
+                      <input type="color" value="${escapeHtml(dcItem.hex || '#d4af37')}" oninput="getActiveInvitation().dressCode.colors[${dcIdx}].hex=this.value; refreshLivePreviewOnly();" class="w-9 h-9 rounded-xl cursor-pointer shrink-0" />
+                      <input type="text" value="${escapeHtml(dcItem.name || '')}" oninput="getActiveInvitation().dressCode.colors[${dcIdx}].name=this.value; refreshLivePreviewOnly();" placeholder="Nama Warna" class="flex-1 min-w-0 px-3 py-1.5 rounded-xl border border-stone-200 text-xs font-semibold bg-stone-50" />
+                      <input type="text" value="${escapeHtml(dcItem.hex || '')}" oninput="getActiveInvitation().dressCode.colors[${dcIdx}].hex=this.value; refreshLivePreviewOnly();" placeholder="#HEX" class="w-20 px-2 py-1.5 rounded-xl border border-stone-200 text-[11px] font-mono bg-stone-50" />
+                      <button
+                        type="button"
+                        onclick="const cur=getActiveInvitation(); if(cur.dressCode.colors.length>1){cur.dressCode.colors.splice(${dcIdx},1); renderApp();}else{showToast('Minimal harus ada 1 warna dress code.','error');}"
+                        class="text-[10px] font-bold text-rose-600 cursor-pointer shrink-0"
+                      >Hapus</button>
+                    </div>
+                  `
+                    )
+                    .join('')}
                 </div>
               </div>
             `
