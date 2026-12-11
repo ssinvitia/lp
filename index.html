@@ -2063,8 +2063,8 @@
         ]
       },
       gifts: [
-        { bank: 'Bank Central Asia (BCA)', number: '5210984721', holder: 'Andini Putri Maharani' },
-        { bank: 'Bank Mandiri', number: '1240009812345', holder: 'Muhammad Rizky Pratama' }
+        { bank: 'Bank Central Asia (BCA)', number: '5210984721', holder: 'Andini Putri Maharani', logo: '' },
+        { bank: 'Bank Mandiri', number: '1240009812345', holder: 'Muhammad Rizky Pratama', logo: '' }
       ],
       guests: [
         { id: 'g-1', name: 'Bapak Budi Santoso & Keluarga', slug: 'bapak-budi', phone: '6281234567890', category: 'VIP Keluarga', rsvp: 'Hadir', count: 2 },
@@ -3468,6 +3468,9 @@
           const fHeading = sec.fontHeading || theme.fontHeading;
           const fBody = sec.fontBody || theme.fontBody;
           const fScript = sec.fontScript || theme.fontScript;
+          const headingSizeStyle = sec.headingFontSize ? `font-size:${Number(sec.headingFontSize)}px;` : '';
+          const bodySizeStyle = sec.bodyFontSize ? `font-size:${Number(sec.bodyFontSize)}px;` : '';
+          const scriptSizeStyle = sec.scriptFontSize ? `font-size:${Number(sec.scriptFontSize)}px;` : '';
           const tColor = sec.textColor || theme.text;
           const aColor = sec.accentColor || theme.accent;
 
@@ -3507,6 +3510,7 @@
             const coverMinH = isEditorPreview ? 'min-h-[620px]' : 'min-h-[100dvh]';
             const isEditorial = theme.layoutScheme === 'asymmetric-editorial' || theme.layoutScheme === 'cinema-widescreen';
             const isZen = theme.layoutScheme === 'zen-asymmetric';
+            const coverPhotoSrc = inv.coverPhoto || sec.coverPhoto || inv.bride.photo;
 
             innerContent = `
               <div class="${coverMinH} w-full flex flex-col ${isEditorial ? 'justify-end text-left items-start' : 'justify-center text-center items-center'} px-6 py-10 sm:py-14 max-w-xl mx-auto">
@@ -3519,7 +3523,7 @@
                 </div>
 
                 <div ${itemAnim(1, true, `w-36 h-44 sm:w-44 sm:h-52 overflow-hidden mb-5 shadow-xl shrink-0 ${theme.portraitShape}`)}>
-                  <img src="${escapeHtml(inv.bride.photo)}" alt="${escapeHtml(sec.title)}" class="w-full h-full object-cover" />
+                  <img src="${escapeHtml(coverPhotoSrc)}" alt="${escapeHtml(sec.title)}" class="w-full h-full object-cover" />
                 </div>
 
                 <h1 ${itemAnim(2, false, 'text-3xl sm:text-5xl font-bold leading-tight mb-2.5')} style="font-family:${fHeading}; color:${tColor}; transition-duration:${animDuration}ms;">
@@ -3551,11 +3555,11 @@
             innerContent = `
               <div class="py-20 px-7 max-w-xl mx-auto text-center space-y-5">
                 <div ${itemAnim(0, true)}>
-                  <span class="text-3xl block" style="font-family:${fScript}; color:${aColor};">“</span>
+                  <span class="text-3xl block" style="font-family:${fScript}; ${scriptSizeStyle} color:${aColor};">“</span>
                   <p class="text-[10px] font-bold tracking-[0.3em] uppercase mt-2" style="color:${aColor};">${escapeHtml(sec.subtitle)}</p>
                 </div>
-                <h2 ${itemAnim(1, false, 'text-2xl sm:text-3xl font-bold')} style="font-family:${fHeading}; transition-duration:${animDuration}ms;">${escapeHtml(sec.title)}</h2>
-                <p ${itemAnim(2, false, 'text-sm sm:text-base italic leading-relaxed opacity-90')} style="font-family:${fBody}; transition-duration:${animDuration}ms;">
+                <h2 ${itemAnim(1, false, 'text-2xl sm:text-3xl font-bold')} style="font-family:${fHeading}; ${headingSizeStyle} transition-duration:${animDuration}ms;">${escapeHtml(sec.title)}</h2>
+                <p ${itemAnim(2, false, 'text-sm sm:text-base italic leading-relaxed opacity-90')} style="font-family:${fBody}; ${bodySizeStyle} transition-duration:${animDuration}ms;">
                   ${escapeHtml(sec.body)}
                 </p>
               </div>
@@ -3573,8 +3577,8 @@
               <div class="py-20 px-7 max-w-2xl mx-auto text-center space-y-10">
                 <div ${itemAnim(0, false, 'space-y-2')}>
                   <p class="text-[10px] font-bold tracking-[0.3em] uppercase" style="color:${aColor};">${escapeHtml(sec.subtitle)}</p>
-                  <h2 class="text-2xl sm:text-3xl font-bold" style="font-family:${fHeading};">${escapeHtml(sec.title)}</h2>
-                  <p class="text-xs sm:text-sm opacity-80 max-w-md mx-auto leading-relaxed" style="font-family:${fBody};">${escapeHtml(sec.body)}</p>
+                  <h2 class="text-2xl sm:text-3xl font-bold" style="font-family:${fHeading}; ${headingSizeStyle}">${escapeHtml(sec.title)}</h2>
+                  <p class="text-xs sm:text-sm opacity-80 max-w-md mx-auto leading-relaxed" style="font-family:${fBody}; ${bodySizeStyle}">${escapeHtml(sec.body)}</p>
                 </div>
 
                 <div class="grid grid-cols-1 ${isAsymmetric ? 'sm:grid-cols-2 gap-10 items-start' : 'sm:grid-cols-2 gap-8 items-center'}">
@@ -3583,9 +3587,9 @@
                       <img src="${escapeHtml(firstPerson.photo)}" alt="${escapeHtml(firstPerson.shortName)}" class="w-full h-full object-cover ${frameCfg.shape}" />
                     </div>
                     <div ${itemAnim(1, false, 'space-y-1.5')}>
-                      <h3 class="text-2xl font-bold pt-1" style="font-family:${fScript}; color:${aColor};">${escapeHtml(firstPerson.shortName)}</h3>
-                      <p class="text-sm font-bold" style="font-family:${fHeading};">${escapeHtml(firstPerson.fullName)}</p>
-                      <p class="text-xs opacity-75 max-w-[230px] mx-auto leading-relaxed" style="font-family:${fBody};">${escapeHtml(firstPerson.parents)}</p>
+                      <h3 class="text-2xl font-bold pt-1" style="font-family:${fScript}; ${scriptSizeStyle} color:${aColor};">${escapeHtml(firstPerson.shortName)}</h3>
+                      <p class="text-sm font-bold" style="font-family:${fHeading}; ${headingSizeStyle}">${escapeHtml(firstPerson.fullName)}</p>
+                      <p class="text-xs opacity-75 max-w-[230px] mx-auto leading-relaxed" style="font-family:${fBody}; ${bodySizeStyle}">${escapeHtml(firstPerson.parents)}</p>
                     </div>
                   </div>
 
@@ -3594,9 +3598,9 @@
                       <img src="${escapeHtml(secondPerson.photo)}" alt="${escapeHtml(secondPerson.shortName)}" class="w-full h-full object-cover ${frameCfg.shape}" />
                     </div>
                     <div ${itemAnim(1, false, 'space-y-1.5')}>
-                      <h3 class="text-2xl font-bold pt-1" style="font-family:${fScript}; color:${aColor};">${escapeHtml(secondPerson.shortName)}</h3>
-                      <p class="text-sm font-bold" style="font-family:${fHeading};">${escapeHtml(secondPerson.fullName)}</p>
-                      <p class="text-xs opacity-75 max-w-[230px] mx-auto leading-relaxed" style="font-family:${fBody};">${escapeHtml(secondPerson.parents)}</p>
+                      <h3 class="text-2xl font-bold pt-1" style="font-family:${fScript}; ${scriptSizeStyle} color:${aColor};">${escapeHtml(secondPerson.shortName)}</h3>
+                      <p class="text-sm font-bold" style="font-family:${fHeading}; ${headingSizeStyle}">${escapeHtml(secondPerson.fullName)}</p>
+                      <p class="text-xs opacity-75 max-w-[230px] mx-auto leading-relaxed" style="font-family:${fBody}; ${bodySizeStyle}">${escapeHtml(secondPerson.parents)}</p>
                     </div>
                   </div>
                 </div>
@@ -3795,8 +3799,15 @@
                   ${inv.gifts
                     .map(
                       (g, gIdx) => `
-                    <div ${itemAnim(gIdx, true, 'p-5 rounded-3xl backdrop-blur-md space-y-2')} style="background:rgba(128,128,128,0.1); transition-duration:${animDuration}ms;">
-                      <p class="text-xs font-bold uppercase tracking-wider" style="color:${aColor};">${escapeHtml(g.bank)}</p>
+                    <div ${itemAnim(gIdx, true, 'p-5 rounded-3xl backdrop-blur-md space-y-2.5')} style="background:rgba(128,128,128,0.1); transition-duration:${animDuration}ms;">
+                      <div class="flex items-center justify-center gap-2.5">
+                        ${
+                          g.logo
+                            ? `<img src="${escapeHtml(g.logo)}" alt="Logo ${escapeHtml(g.bank)}" class="h-8 max-w-[92px] object-contain rounded-lg bg-white/90 px-2 py-1 shadow-xs" />`
+                            : ''
+                        }
+                        <p class="text-xs font-bold uppercase tracking-wider" style="color:${aColor};">${escapeHtml(g.bank)}</p>
+                      </div>
                       <p class="text-xl font-bold tracking-wider" style="font-family:${fHeading};">${escapeHtml(g.number)}</p>
                       <p class="text-xs opacity-80">a.n. ${escapeHtml(g.holder)}</p>
                       <div class="pt-1">
@@ -5087,12 +5098,20 @@
 
         if (targetType === 'secBg') {
           sec.bgImage = res.dataUrl;
+        } else if (targetType === 'coverPhoto') {
+          inv.coverPhoto = res.dataUrl;
+          sec.coverPhoto = res.dataUrl;
         } else if (targetType === 'bridePhoto') {
           inv.bride.photo = res.dataUrl;
         } else if (targetType === 'groomPhoto') {
           inv.groom.photo = res.dataUrl;
         } else if (targetType === 'galleryAdd') {
           inv.gallery.push(res.dataUrl);
+        } else if (targetType === 'bankLogo') {
+          inv.gifts = inv.gifts || [];
+          if (inv.gifts[extraIndex]) {
+            inv.gifts[extraIndex].logo = res.dataUrl;
+          }
         } else if (targetType === 'elementObject') {
           sec.elements = sec.elements || [];
           sec.elements.push({
@@ -5232,147 +5251,75 @@
                 <input type="text" value="${escapeHtml(sec.buttonText || '')}" oninput="updateSelectedSectionField('buttonText', this.value)" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs bg-white" />
               </div>
               ${
-                sec.type === 'countdown'
-                  ? `
-                <div>
-                  <label class="block text-[11px] font-semibold text-amber-800 mb-1">Target Tanggal &amp; Jam Pernikahan (Countdown Real-Time)</label>
-                  <input
-                    type="datetime-local"
-                    value="${escapeHtml((inv.weddingDateISO || '2026-12-20T09:00:00').slice(0, 16))}"
-                    onchange="getActiveInvitation().weddingDateISO=this.value; CountdownTicker.start(this.value); refreshLivePreviewOnly();"
-                    class="w-full px-3 py-2 rounded-xl border border-amber-300 text-xs bg-amber-50/50"
-                  />
-                </div>
-              `
-                  : ''
-              }
-            </div>
-
-            ${
-              sec.type === 'couple'
+              sec.type === 'gift'
                 ? `
-              <div class="p-3.5 rounded-2xl bg-amber-50/70 space-y-3">
-                <p class="text-[11px] font-bold uppercase tracking-wider text-amber-900">Edit Frame Foto Mempelai</p>
-                ${(() => {
-                  const curInv = getActiveInvitation();
-                  if (!curInv.coupleFrameSettings) {
-                    curInv.coupleFrameSettings = {
-                      shape: '',
-                      borderStyle: 'solid',
-                      borderColor: '',
-                      borderWidth: 2,
-                      paddingPx: 6
-                    };
-                  }
-                  const fSet = curInv.coupleFrameSettings;
-                  const activeTheme = getThemeById(curInv.themeId);
-                  const previewFrame = getCoupleFrameStyle(curInv, activeTheme, sec.accentColor || activeTheme.accent);
-                  return `
-                    <div class="p-3 rounded-2xl bg-white border border-amber-200/80 space-y-3">
-                      <div class="flex items-center gap-3">
-                        <div class="w-16 h-20 overflow-hidden shrink-0 shadow-sm ${previewFrame.shape}" style="${previewFrame.frameCss}">
-                          <img src="${escapeHtml(curInv.bride.photo)}" alt="Preview Frame" class="w-full h-full object-cover ${previewFrame.shape}" />
-                        </div>
-                        <div class="flex-1 space-y-2">
-                          <div>
-                            <label class="block text-[10px] font-bold text-stone-600 mb-0.5">Bentuk Frame Foto</label>
-                            <select onchange="getActiveInvitation().coupleFrameSettings.shape=this.value; refreshLivePreviewOnly(); renderApp();" class="w-full px-2.5 py-1.5 rounded-xl border border-stone-200 text-[11px] bg-stone-50">
-                              <option value="" ${!fSet.shape ? 'selected' : ''}>Ikuti Tema (${escapeHtml(activeTheme.portraitShape)})</option>
-                              ${PortraitShapeCatalog.map((ps) => `<option value="${ps.id}" ${fSet.shape === ps.id ? 'selected' : ''}>${escapeHtml(ps.label)}</option>`).join('')}
-                            </select>
-                          </div>
-                          <div>
-                            <label class="block text-[10px] font-bold text-stone-600 mb-0.5">Model Garis Bingkai</label>
-                            <select onchange="getActiveInvitation().coupleFrameSettings.borderStyle=this.value; refreshLivePreviewOnly(); renderApp();" class="w-full px-2.5 py-1.5 rounded-xl border border-stone-200 text-[11px] bg-stone-50">
-                              ${CoupleFrameBorderStyleCatalog.map((bs) => `<option value="${bs.id}" ${fSet.borderStyle === bs.id ? 'selected' : ''}>${escapeHtml(bs.label)}</option>`).join('')}
-                            </select>
-                          </div>
-                        </div>
+              <div class="p-3.5 rounded-2xl bg-stone-50 space-y-3">
+                <div class="flex items-center justify-between">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-stone-600">Rekening &amp; Logo Bank (${(inv.gifts || []).length})</p>
+                  <button
+                    type="button"
+                    onclick="getActiveInvitation().gifts.push({ bank: 'Bank Baru', number: '0000000000', holder: 'Nama Penerima', logo: '' }); renderApp();"
+                    class="px-3 py-1 rounded-full bg-stone-900 text-white text-[10px] font-bold cursor-pointer"
+                  >+ Tambah Rekening</button>
+                </div>
+
+                <div class="space-y-3">
+                  ${(inv.gifts || [])
+                    .map(
+                      (gItem, gIdx) => `
+                    <div class="p-3 rounded-2xl bg-white border border-stone-200 space-y-2.5">
+                      <div class="flex items-center justify-between">
+                        <span class="text-[10px] font-bold uppercase text-amber-800">Rekening #${gIdx + 1}</span>
+                        <button
+                          type="button"
+                          onclick="const cur=getActiveInvitation(); if(cur.gifts.length>1){cur.gifts.splice(${gIdx},1); renderApp();}else{showToast('Minimal harus ada 1 rekening.','error');}"
+                          class="text-[10px] font-bold text-rose-600 cursor-pointer"
+                        >Hapus</button>
                       </div>
 
-                      <div class="grid grid-cols-3 gap-2 items-center text-[10px]">
-                        <label class="font-semibold text-stone-600">Warna Frame
-                          <input type="color" value="${escapeHtml(fSet.borderColor || sec.accentColor || activeTheme.accent)}" oninput="getActiveInvitation().coupleFrameSettings.borderColor=this.value; refreshLivePreviewOnly();" class="w-full h-7 rounded-lg mt-0.5 cursor-pointer" />
-                        </label>
-                        <label class="font-semibold text-stone-600">Tebal (${fSet.borderWidth ?? 2}px)
-                          <input type="range" min="1" max="8" value="${fSet.borderWidth ?? 2}" oninput="this.previousElementSibling.textContent='Tebal ('+this.value+'px)'; getActiveInvitation().coupleFrameSettings.borderWidth=parseInt(this.value,10); refreshLivePreviewOnly();" class="w-full accent-stone-900 mt-1" />
-                        </label>
-                        <label class="font-semibold text-stone-600">Jarak (${fSet.paddingPx ?? 6}px)
-                          <input type="range" min="0" max="16" value="${fSet.paddingPx ?? 6}" oninput="this.previousElementSibling.textContent='Jarak ('+this.value+'px)'; getActiveInvitation().coupleFrameSettings.paddingPx=parseInt(this.value,10); refreshLivePreviewOnly();" class="w-full accent-stone-900 mt-1" />
-                        </label>
+                      <div class="flex items-center gap-2.5">
+                        ${
+                          gItem.logo
+                            ? `<img src="${escapeHtml(gItem.logo)}" alt="Logo Bank" class="w-12 h-10 object-contain rounded-xl border border-stone-200 bg-stone-50 p-1 shrink-0" />`
+                            : `<div class="w-12 h-10 rounded-xl border border-dashed border-stone-300 bg-stone-50 flex items-center justify-center text-[9px] font-bold text-stone-400 shrink-0">LOGO</div>`
+                        }
+                        <div class="flex-1 min-w-0">
+                          <label class="block text-[10px] font-semibold text-stone-500 mb-0.5">Upload Logo Bank (Auto-Compress)</label>
+                          <input type="file" accept="image/*" onchange="handleCompressedImageUpload(this, 'bankLogo', ${gIdx})" class="w-full text-[10px]" />
+                        </div>
+                        ${
+                          gItem.logo
+                            ? `<button type="button" onclick="getActiveInvitation().gifts[${gIdx}].logo=''; renderApp();" class="text-[10px] font-bold text-rose-600 cursor-pointer shrink-0">Hapus Logo</button>`
+                            : ''
+                        }
                       </div>
 
-                      <div class="flex justify-end">
-                        <button type="button" onclick="getActiveInvitation().coupleFrameSettings={shape:'',borderStyle:'solid',borderColor:'',borderWidth:2,paddingPx:6}; refreshLivePreviewOnly(); renderApp();" class="text-[10px] font-bold text-amber-800 hover:underline cursor-pointer">
-                          Reset Frame Mempelai
-                        </button>
-                      </div>
+                      <input
+                        type="text"
+                        value="${escapeHtml(gItem.bank)}"
+                        oninput="getActiveInvitation().gifts[${gIdx}].bank=this.value; refreshLivePreviewOnly();"
+                        placeholder="Nama Bank / E-Wallet (contoh: BCA, Mandiri, BSI)"
+                        class="w-full px-3 py-1.5 rounded-xl border border-stone-200 text-xs font-semibold bg-stone-50/60"
+                      />
+                      <input
+                        type="text"
+                        value="${escapeHtml(gItem.number)}"
+                        oninput="getActiveInvitation().gifts[${gIdx}].number=this.value; refreshLivePreviewOnly();"
+                        placeholder="Nomor Rekening / No. HP E-Wallet"
+                        class="w-full px-3 py-1.5 rounded-xl border border-stone-200 text-xs font-mono bg-stone-50/60"
+                      />
+                      <input
+                        type="text"
+                        value="${escapeHtml(gItem.holder)}"
+                        oninput="getActiveInvitation().gifts[${gIdx}].holder=this.value; refreshLivePreviewOnly();"
+                        placeholder="Atas Nama Penerima"
+                        class="w-full px-3 py-1.5 rounded-xl border border-stone-200 text-xs bg-stone-50/60"
+                      />
                     </div>
-                  `;
-                })()}
-
-                <p class="text-[11px] font-bold uppercase tracking-wider text-amber-900">Data &amp; Foto Mempelai</p>
-                <div>
-                  <label class="block text-[11px] font-semibold text-stone-600 mb-1">Urutan Tampilan</label>
-                  <select onchange="getActiveInvitation().coupleOrder=this.value; refreshLivePreviewOnly();" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs bg-white">
-                    <option value="bride-first" ${inv.coupleOrder === 'bride-first' ? 'selected' : ''}>Mempelai Wanita Kemudian Pria</option>
-                    <option value="groom-first" ${inv.coupleOrder === 'groom-first' ? 'selected' : ''}>Mempelai Pria Kemudian Wanita</option>
-                  </select>
+                  `
+                    )
+                    .join('')}
                 </div>
-                <div class="grid grid-cols-2 gap-2">
-                  <div>
-                    <label class="block text-[10px] font-bold text-stone-600 mb-1">Panggilan Wanita</label>
-                    <input type="text" value="${escapeHtml(inv.bride.shortName)}" oninput="getActiveInvitation().bride.shortName=this.value; refreshLivePreviewOnly();" class="w-full px-2.5 py-1.5 rounded-xl border border-stone-200 text-xs bg-white" />
-                  </div>
-                  <div>
-                    <label class="block text-[10px] font-bold text-stone-600 mb-1">Panggilan Pria</label>
-                    <input type="text" value="${escapeHtml(inv.groom.shortName)}" oninput="getActiveInvitation().groom.shortName=this.value; refreshLivePreviewOnly();" class="w-full px-2.5 py-1.5 rounded-xl border border-stone-200 text-xs bg-white" />
-                  </div>
-                </div>
-                <div>
-                  <label class="block text-[10px] font-bold text-stone-600 mb-1">Nama Lengkap Wanita</label>
-                  <input type="text" value="${escapeHtml(inv.bride.fullName)}" oninput="getActiveInvitation().bride.fullName=this.value; refreshLivePreviewOnly();" class="w-full px-2.5 py-1.5 rounded-xl border border-stone-200 text-xs bg-white" />
-                </div>
-                <div>
-                  <label class="block text-[10px] font-bold text-stone-600 mb-1">Orang Tua Wanita</label>
-                  <input type="text" value="${escapeHtml(inv.bride.parents)}" oninput="getActiveInvitation().bride.parents=this.value; refreshLivePreviewOnly();" class="w-full px-2.5 py-1.5 rounded-xl border border-stone-200 text-xs bg-white" />
-                </div>
-                <div>
-                  <label class="block text-[10px] font-bold text-stone-600 mb-1">Upload Foto Wanita (Auto-Compress)</label>
-                  <input type="file" accept="image/*" onchange="handleCompressedImageUpload(this, 'bridePhoto')" class="w-full text-[11px]" />
-                </div>
-                <hr class="border-amber-200/60" />
-                <div>
-                  <label class="block text-[10px] font-bold text-stone-600 mb-1">Nama Lengkap Pria</label>
-                  <input type="text" value="${escapeHtml(inv.groom.fullName)}" oninput="getActiveInvitation().groom.fullName=this.value; refreshLivePreviewOnly();" class="w-full px-2.5 py-1.5 rounded-xl border border-stone-200 text-xs bg-white" />
-                </div>
-                <div>
-                  <label class="block text-[10px] font-bold text-stone-600 mb-1">Orang Tua Pria</label>
-                  <input type="text" value="${escapeHtml(inv.groom.parents)}" oninput="getActiveInvitation().groom.parents=this.value; refreshLivePreviewOnly();" class="w-full px-2.5 py-1.5 rounded-xl border border-stone-200 text-xs bg-white" />
-                </div>
-                <div>
-                  <label class="block text-[10px] font-bold text-stone-600 mb-1">Upload Foto Pria (Auto-Compress)</label>
-                  <input type="file" accept="image/*" onchange="handleCompressedImageUpload(this, 'groomPhoto')" class="w-full text-[11px]" />
-                </div>
-              </div>
-            `
-                : ''
-            }
-
-            ${
-              sec.type === 'events'
-                ? `
-              <div class="p-3.5 rounded-2xl bg-stone-50 space-y-2.5">
-                <p class="text-[11px] font-bold uppercase tracking-wider text-stone-500">Detail Jadwal Akad &amp; Resepsi</p>
-                <input type="text" value="${escapeHtml(inv.events.akadTitle)}" oninput="getActiveInvitation().events.akadTitle=this.value; refreshLivePreviewOnly();" placeholder="Judul Akad" class="w-full px-3 py-1.5 rounded-xl border border-stone-200 text-xs bg-white" />
-                <input type="text" value="${escapeHtml(inv.events.akadDate)}" oninput="getActiveInvitation().events.akadDate=this.value; refreshLivePreviewOnly();" placeholder="Tanggal Akad" class="w-full px-3 py-1.5 rounded-xl border border-stone-200 text-xs bg-white" />
-                <input type="text" value="${escapeHtml(inv.events.akadTime)}" oninput="getActiveInvitation().events.akadTime=this.value; refreshLivePreviewOnly();" placeholder="Waktu Akad" class="w-full px-3 py-1.5 rounded-xl border border-stone-200 text-xs bg-white" />
-                <input type="text" value="${escapeHtml(inv.events.akadVenue)}" oninput="getActiveInvitation().events.akadVenue=this.value; refreshLivePreviewOnly();" placeholder="Lokasi Akad" class="w-full px-3 py-1.5 rounded-xl border border-stone-200 text-xs bg-white" />
-                <hr class="border-stone-200" />
-                <input type="text" value="${escapeHtml(inv.events.resepsiTitle)}" oninput="getActiveInvitation().events.resepsiTitle=this.value; refreshLivePreviewOnly();" placeholder="Judul Resepsi" class="w-full px-3 py-1.5 rounded-xl border border-stone-200 text-xs bg-white" />
-                <input type="text" value="${escapeHtml(inv.events.resepsiDate)}" oninput="getActiveInvitation().events.resepsiDate=this.value; refreshLivePreviewOnly();" placeholder="Tanggal Resepsi" class="w-full px-3 py-1.5 rounded-xl border border-stone-200 text-xs bg-white" />
-                <input type="text" value="${escapeHtml(inv.events.resepsiTime)}" oninput="getActiveInvitation().events.resepsiTime=this.value; refreshLivePreviewOnly();" placeholder="Waktu Resepsi" class="w-full px-3 py-1.5 rounded-xl border border-stone-200 text-xs bg-white" />
-                <input type="text" value="${escapeHtml(inv.events.resepsiVenue)}" oninput="getActiveInvitation().events.resepsiVenue=this.value; refreshLivePreviewOnly();" placeholder="Lokasi Resepsi" class="w-full px-3 py-1.5 rounded-xl border border-stone-200 text-xs bg-white" />
               </div>
             `
                 : ''
@@ -5403,34 +5350,68 @@
           </div>
         `;
       } else if (AppState.editorTab === 'typography') {
+        const headingPxChoices = ['', '20', '24', '28', '32', '36', '42', '48', '56'];
+        const bodyPxChoices = ['', '12', '13', '14', '15', '16', '18', '20'];
+        const scriptPxChoices = ['', '18', '22', '26', '30', '34', '40', '48'];
+
         inspectorPanelHTML = `
           <div class="space-y-4">
             <div class="p-3.5 rounded-2xl bg-stone-50 space-y-3">
               <p class="text-[11px] font-bold uppercase tracking-wider text-stone-500">Font Khusus Section: ${escapeHtml(sec.label)}</p>
               <p class="text-[11px] text-stone-500">Pengaturan ini berlaku <strong>hanya untuk section ${escapeHtml(sec.label)}</strong> dan tidak mengubah section lain.</p>
 
-              <div>
-                <label class="block text-[11px] font-semibold text-stone-600 mb-1">Font Judul Section</label>
-                <select onchange="updateSelectedSectionField('fontHeading', this.value)" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs bg-white">
-                  <option value="">Ikuti Font Tema (${escapeHtml(getThemeById(inv.themeId).fontHeading.split(',')[0])})</option>
-                  ${FontCatalog.map((f) => `<option value="${escapeHtml(f.value)}" ${sec.fontHeading === f.value ? 'selected' : ''}>${escapeHtml(f.label)}</option>`).join('')}
-                </select>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-semibold text-stone-600 mb-1">Font Judul Section</label>
+                  <select onchange="updateSelectedSectionField('fontHeading', this.value)" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs bg-white">
+                    <option value="">Ikuti Font Tema (${escapeHtml(getThemeById(inv.themeId).fontHeading.split(',')[0])})</option>
+                    ${FontCatalog.map((f) => `<option value="${escapeHtml(f.value)}" ${sec.fontHeading === f.value ? 'selected' : ''}>${escapeHtml(f.label)}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-stone-600 mb-1">Ukuran Font Judul (px)</label>
+                  <select onchange="updateSelectedSectionField('headingFontSize', this.value)" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs font-semibold bg-white">
+                    ${headingPxChoices
+                      .map((px) => `<option value="${px}" ${(sec.headingFontSize || '') === px ? 'selected' : ''}>${px ? px + ' px' : 'Default Tema'}</option>`)
+                      .join('')}
+                  </select>
+                </div>
               </div>
 
-              <div>
-                <label class="block text-[11px] font-semibold text-stone-600 mb-1">Font Isi / Deskripsi Section</label>
-                <select onchange="updateSelectedSectionField('fontBody', this.value)" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs bg-white">
-                  <option value="">Ikuti Font Body Tema</option>
-                  ${FontCatalog.map((f) => `<option value="${escapeHtml(f.value)}" ${sec.fontBody === f.value ? 'selected' : ''}>${escapeHtml(f.label)}</option>`).join('')}
-                </select>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-semibold text-stone-600 mb-1">Font Isi / Deskripsi Section</label>
+                  <select onchange="updateSelectedSectionField('fontBody', this.value)" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs bg-white">
+                    <option value="">Ikuti Font Body Tema</option>
+                    ${FontCatalog.map((f) => `<option value="${escapeHtml(f.value)}" ${sec.fontBody === f.value ? 'selected' : ''}>${escapeHtml(f.label)}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-stone-600 mb-1">Ukuran Font Isi (px)</label>
+                  <select onchange="updateSelectedSectionField('bodyFontSize', this.value)" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs font-semibold bg-white">
+                    ${bodyPxChoices
+                      .map((px) => `<option value="${px}" ${(sec.bodyFontSize || '') === px ? 'selected' : ''}>${px ? px + ' px' : 'Default Tema'}</option>`)
+                      .join('')}
+                  </select>
+                </div>
               </div>
 
-              <div>
-                <label class="block text-[11px] font-semibold text-stone-600 mb-1">Font Script / Aksen</label>
-                <select onchange="updateSelectedSectionField('fontScript', this.value)" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs bg-white">
-                  <option value="">Ikuti Font Script Tema</option>
-                  ${FontCatalog.map((f) => `<option value="${escapeHtml(f.value)}" ${sec.fontScript === f.value ? 'selected' : ''}>${escapeHtml(f.label)}</option>`).join('')}
-                </select>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-semibold text-stone-600 mb-1">Font Aksen / Script</label>
+                  <select onchange="updateSelectedSectionField('fontScript', this.value)" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs bg-white">
+                    <option value="">Ikuti Font Script Tema</option>
+                    ${FontCatalog.map((f) => `<option value="${escapeHtml(f.value)}" ${sec.fontScript === f.value ? 'selected' : ''}>${escapeHtml(f.label)}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-stone-600 mb-1">Ukuran Font Aksen (px)</label>
+                  <select onchange="updateSelectedSectionField('scriptFontSize', this.value)" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-xs font-semibold bg-white">
+                    ${scriptPxChoices
+                      .map((px) => `<option value="${px}" ${(sec.scriptFontSize || '') === px ? 'selected' : ''}>${px ? px + ' px' : 'Default Tema'}</option>`)
+                      .join('')}
+                  </select>
+                </div>
               </div>
 
               <div class="grid grid-cols-2 gap-3 pt-1">
